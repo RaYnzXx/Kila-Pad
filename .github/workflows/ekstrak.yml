@@ -1,0 +1,23 @@
+name: Ekstrak
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/ekstrak.yml"]
+permissions:
+  contents: write
+jobs:
+  ekstrak:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git switch -c add-kila-pad
+          unzip -q kila-pad.zip -d /tmp/kp
+          rm -rf /tmp/kp/kila-pad/.github
+          cp -a /tmp/kp/kila-pad/. .
+          rm kila-pad.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Tambahkan proyek Kila-Pad"
+          git push origin add-kila-pad
